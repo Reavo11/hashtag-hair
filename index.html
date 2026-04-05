@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title># HAIR — Award-Winning Hairdressers, Shelton Lock, Derby</title>
+<meta name="description" content="Expert cutting, colouring and occasion hair in Shelton Lock, Derby. Wedding hair specialists. Book your appointment today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── Reset ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#FAF8F4;color:#1A1A18;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font:inherit}
+
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root{
+  --ink:#1A1A18;
+  --ink-deep:#0D0D0C;
+  --gold:#B8933A;
+  --gold-lt:#D4AA55;
+  --gold-pale:#F0E5CC;
+  --cream:#FAF8F4;
+  --warm:#EDE7DB;
+  --mid:#7A7368;
+  --soft:#B4AFA8;
+  --white:#FFFFFF;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── Nav ────────────────────────────────────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:68px;
+  background:rgba(13,13,12,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,147,58,.18);
+  transition:background .3s var(--ease);
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.55rem;font-weight:600;
+  color:var(--white);letter-spacing:.02em;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{
+  font-size:.73rem;font-weight:400;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.6);
+  transition:color .2s;padding:4px 0;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;
+  height:1px;background:var(--gold);transform:scaleX(0);
+  transform-origin:left;transition:transform .25s var(--ease);
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-book{
+  font-size:.73rem;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink)!important;
+  background:var(--gold);padding:10px 26px;
+  transition:background .2s,transform .15s;
+}
+.nav-book:hover{background:var(--gold-lt);transform:translateY(-1px)}
+.nav-book::after{display:none!important}
+.nav-mobile-btn{display:none;flex-direction:column;gap:5px;padding:8px}
+.nav-mobile-btn span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.7);transition:.3s}
+
+/* ─── Pages ──────────────────────────────────────────────── */
+.page{display:none;padding-top:68px}
+.page.active{display:block}
+
+/* ─── Ticker ─────────────────────────────────────────────── */
+.ticker{
+  background:var(--gold);overflow:hidden;
+  padding:10px 0;white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;gap:0;
+  animation:ticker 30s linear infinite;
+}
+.ticker-item{
+  font-size:.72rem;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink);
+  padding:0 32px;
+}
+.ticker-item::after{content:'·';margin-left:32px;opacity:.5}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── Hero ───────────────────────────────────────────────── */
+.hero{
+  min-height:calc(100vh - 68px);
+  background:var(--ink-deep);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 64px 80px 64px;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+  opacity:0;animation:fadeUp .8s var(--ease) .2s forwards;
+}
+.hero-title{
+  font-family:var(--serif);font-size:clamp(52px,6.5vw,92px);
+  font-weight:300;color:var(--white);line-height:1.04;
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp .9s var(--ease) .4s forwards;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{
+  font-size:.98rem;font-weight:300;color:rgba(255,255,255,.55);
+  line-height:1.8;max-width:440px;margin-bottom:44px;
+  opacity:0;animation:fadeUp .9s var(--ease) .6s forwards;
+}
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s var(--ease) .8s forwards;
+}
+.btn-gold{
+  font-size:.76rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);background:var(--gold);
+  padding:15px 34px;display:inline-block;
+  transition:background .2s,transform .15s;
+}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-outline{
+  font-size:.76rem;font-weight:400;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.2);padding:15px 34px;
+  display:inline-block;transition:border-color .2s,color .2s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-visual{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#232320 0%,#1a1a18 40%,#2d2820 100%);
+}
+.hero-hash{
+  position:absolute;right:-5%;top:50%;transform:translateY(-52%);
+  font-family:var(--serif);font-size:clamp(240px,32vw,460px);
+  font-weight:600;color:rgba(255,255,255,.03);
+  line-height:1;user-select:none;pointer-events:none;
+}
+.hero-badge{
+  position:absolute;bottom:48px;left:48px;
+  border:1px solid rgba(184,147,58,.3);padding:16px 24px;
+  opacity:0;animation:fadeUp .9s var(--ease) 1s forwards;
+}
+.hero-badge-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.hero-badge-text{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,.7);font-style:italic}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 40%,transparent);
+}
+
+/* ─── Section Shared ─────────────────────────────────────── */
+.sec-label{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;display:block;
+}
+.sec-title{
+  font-family:var(--serif);font-size:clamp(30px,3.8vw,50px);
+  font-weight:300;line-height:1.15;color:var(--ink);
+  margin-bottom:18px;
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-title--light{color:var(--white)}
+.sec-intro{
+  font-size:.97rem;font-weight:300;line-height:1.8;
+  color:var(--mid);max-width:540px;
+}
+.gold-rule{width:44px;height:1px;background:var(--gold);margin:18px 0 28px}
+
+/* ─── Press Strip ────────────────────────────────────────── */
+.press-strip{
+  background:var(--ink);padding:56px 0;
+  border-top:1px solid rgba(184,147,58,.15);
+  border-bottom:1px solid rgba(184,147,58,.15);
+}
+.press-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.press-label{
+  font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);text-align:center;margin-bottom:36px;
+}
+.press-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.press-quote{
+  border-left:1px solid rgba(184,147,58,.25);padding-left:24px;
+}
+.press-quote p{
+  font-family:var(--serif);font-size:1rem;font-style:italic;
+  color:rgba(255,255,255,.5);line-height:1.75;
+}
+
+/* ─── Philosophy ─────────────────────────────────────────── */
+.philosophy{
+  background:var(--cream);padding:100px 0;
+}
+.philosophy-inner{
+  max-width:1200px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;
+}
+.philosophy-visual{
+  background:var(--ink);aspect-ratio:3/4;position:relative;
+  overflow:hidden;
+}
+.philosophy-visual-hash{
+  position:absolute;
+  font-family:var(--serif);font-size:200px;font-weight:600;
+  color:rgba(184,147,58,.1);right:-10px;bottom:-20px;
+  line-height:1;user-select:none;
+}
+.philosophy-visual-label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);text-align:center;
+  pointer-events:none;
+}
+.philosophy-frame{
+  position:absolute;bottom:-14px;right:-14px;
+  width:55%;height:55%;border:1px solid rgba(184,147,58,.3);
+  z-index:-1;
+}
+.philosophy-text p{
+  font-size:.97rem;font-weight:300;line-height:1.85;color:#555;
+  margin-bottom:20px;
+}
+.philosophy-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:44px;padding-top:44px;
+  border-top:1px solid var(--warm);
+}
+.stat-n{
+  font-family:var(--serif);font-size:2.6rem;font-weight:300;
+  color:var(--gold);line-height:1;margin-bottom:5px;
+}
+.stat-l{
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--soft);
+}
+
+/* ─── Services ───────────────────────────────────────────── */
+.services-sec{background:var(--ink);padding:100px 0}
+.services-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.services-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:60px;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,.05);
+}
+.svc-card{
+  background:var(--ink);padding:42px 36px;
+  border:1px solid rgba(255,255,255,.05);
+  transition:background .3s,border-color .3s;
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);
+  transform-origin:left;transition:transform .3s var(--ease);
+}
+.svc-card:hover{background:rgba(184,147,58,.04);border-color:rgba(184,147,58,.2)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-hash{
+  font-family:var(--serif);font-size:2rem;color:var(--gold);
+  margin-bottom:18px;font-weight:300;
+}
+.svc-name{
+  font-family:var(--serif);font-size:1.3rem;font-weight:400;
+  color:var(--white);margin-bottom:10px;line-height:1.3;
+}
+.svc-desc{
+  font-size:.84rem;font-weight:300;color:rgba(255,255,255,.4);
+  line-height:1.75;margin-bottom:18px;
+}
+.svc-price{
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* ─── Wedding Feature ────────────────────────────────────── */
+.wedding-feat{background:var(--cream);padding:0}
+.wedding-inner{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.wedding-visual{
+  background:linear-gradient(145deg,#1a1a18,#2d2820 60%,#1a1a18);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.wedding-visual::before{
+  content:'#';font-family:var(--serif);font-size:320px;font-weight:600;
+  color:rgba(184,147,58,.07);position:absolute;
+  right:-40px;bottom:-40px;line-height:1;
+}
+.wedding-visual-text{
+  font-family:var(--serif);font-size:1rem;font-style:italic;
+  color:rgba(255,255,255,.2);letter-spacing:.08em;
+  position:relative;z-index:1;text-align:center;
+}
+.wedding-content{
+  background:var(--ink);padding:80px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.wedding-content .sec-title{color:var(--white)}
+.wedding-content .sec-intro{color:rgba(255,255,255,.5);margin-bottom:28px}
+.wedding-list{list-style:none;margin:24px 0 40px}
+.wedding-list li{
+  font-size:.88rem;font-weight:300;color:rgba(255,255,255,.55);
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:14px;
+}
+.wedding-list li::before{
+  content:'';width:22px;height:1px;background:var(--gold);flex-shrink:0;
+}
+
+/* ─── Testimonials ───────────────────────────────────────── */
+.testimonials{background:#F4F1EB;padding:96px 0}
+.test-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.test-head{text-align:center;margin-bottom:60px}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.test-card{
+  background:var(--white);padding:40px 34px;
+  border-left:2px solid var(--gold);position:relative;
+}
+.test-mark{
+  font-family:var(--serif);font-size:5rem;color:rgba(184,147,58,.1);
+  line-height:1;position:absolute;top:14px;right:20px;
+}
+.test-stars{
+  color:var(--gold);font-size:.75rem;letter-spacing:2px;
+  margin-bottom:14px;
+}
+.test-quote{
+  font-family:var(--serif);font-size:1.03rem;font-style:italic;
+  font-weight:300;color:var(--ink);line-height:1.75;margin-bottom:22px;
+}
+.test-author{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* ─── Products ───────────────────────────────────────────── */
+.products{background:var(--cream);padding:80px 0}
+.products-inner{
+  max-width:1200px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.products-text p{
+  font-size:.97rem;font-weight:300;line-height:1.85;color:#555;
+  margin-bottom:16px;
+}
+.brands-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brand-card{
+  background:var(--white);border:1px solid var(--warm);
+  padding:22px 28px;text-align:center;
+  transition:border-color .2s,background .2s;
+}
+.brand-card:hover{border-color:var(--gold);background:var(--cream)}
+.brand-n{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:3px}
+.brand-t{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+
+/* ─── CTA Band ───────────────────────────────────────────── */
+.cta-band{
+  background:var(--gold);padding:80px 48px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'#';font-family:var(--serif);font-size:340px;font-weight:600;
+  color:rgba(0,0,0,.06);position:absolute;right:4%;top:50%;
+  transform:translateY(-50%);pointer-events:none;
+}
+.cta-band .sec-title{color:var(--ink);position:relative;z-index:1}
+.cta-band p{
+  font-size:.97rem;font-weight:300;color:rgba(26,26,24,.6);
+  margin-bottom:36px;position:relative;z-index:1;
+}
+.btn-dark{
+  font-size:.76rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--white);background:var(--ink);
+  padding:16px 40px;display:inline-block;
+  transition:background .2s,transform .15s;position:relative;z-index:1;
+}
+.btn-dark:hover{background:#333;transform:translateY(-2px)}
+
+/* ─── Footer ─────────────────────────────────────────────── */
+.footer{background:var(--ink-deep);padding:80px 0 0}
+.footer-inner{
+  max-width:1200px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+  margin-bottom:56px;
+}
+.footer-brand .nav-logo{font-size:1.4rem;margin-bottom:16px;display:block}
+.footer-desc{font-size:.87rem;font-weight:300;color:rgba(255,255,255,.35);line-height:1.75}
+.footer-col-title{
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;display:block;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{
+  font-size:.87rem;font-weight:300;color:rgba(255,255,255,.4);
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-contact p{
+  font-size:.87rem;font-weight:300;color:rgba(255,255,255,.4);
+  line-height:1.85;
+}
+.footer-contact a{color:rgba(255,255,255,.4);transition:color .2s}
+.footer-contact a:hover{color:var(--gold)}
+.footer-bar{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:24px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
+.social-row{display:flex;gap:14px}
+.social-btn{
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.1);
+  padding:6px 14px;transition:border-color .2s,color .2s;
+}
+.social-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── About Page ─────────────────────────────────────────── */
+.page-hero{
+  background:var(--ink-deep);padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'#';font-family:var(--serif);font-size:340px;font-weight:600;
+  color:rgba(255,255,255,.02);position:absolute;right:-2%;bottom:-10%;
+  line-height:1;pointer-events:none;
+}
+.page-hero-inner{max-width:800px;position:relative;z-index:1}
+.page-hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent 60%);
+}
+
+/* ─── Story ──────────────────────────────────────────────── */
+.story{background:var(--cream);padding:96px 0}
+.story-inner{
+  max-width:1200px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start;
+}
+.story-sticky{position:sticky;top:100px}
+.story-body p{
+  font-size:.97rem;font-weight:300;line-height:1.9;color:#4a4a48;
+  margin-bottom:24px;
+}
+.story-body blockquote{
+  border-left:2px solid var(--gold);padding-left:24px;
+  margin:36px 0;
+}
+.story-body blockquote p{
+  font-family:var(--serif);font-size:1.08rem;font-style:italic;
+  color:var(--ink);line-height:1.7;
+}
+
+/* ─── Team ───────────────────────────────────────────────── */
+.team-sec{background:var(--white);padding:96px 0}
+.team-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.team-head{text-align:center;margin-bottom:64px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.team-card{text-align:center}
+.team-photo{
+  background:var(--ink);aspect-ratio:3/4;margin-bottom:18px;
+  position:relative;overflow:hidden;
+}
+.team-photo-inner{
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#232320,#2d2a26);
+}
+.team-photo-hash{
+  font-family:var(--serif);font-size:3.5rem;color:rgba(184,147,58,.18);
+}
+.team-name{font-family:var(--serif);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:4px}
+.team-role{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+/* ─── Services Page ──────────────────────────────────────── */
+.svc-page{background:var(--cream);padding:96px 0}
+.svc-page-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.svc-filters{display:flex;gap:8px;margin-bottom:52px;flex-wrap:wrap}
+.svc-filter{
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 20px;border:1px solid var(--warm);color:var(--mid);
+  transition:all .2s;background:transparent;
+}
+.svc-filter.active,.svc-filter:hover{
+  border-color:var(--gold);color:var(--ink);background:var(--gold-pale);
+}
+.svc-full-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.svc-full-card{
+  background:var(--white);padding:40px 36px;
+  border:1px solid var(--warm);
+  transition:border-color .2s,box-shadow .2s;
+}
+.svc-full-card:hover{border-color:var(--gold);box-shadow:0 4px 24px rgba(184,147,58,.08)}
+.svc-full-cat{
+  font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.svc-full-name{
+  font-family:var(--serif);font-size:1.25rem;font-weight:400;
+  color:var(--ink);margin-bottom:12px;
+}
+.svc-full-desc{
+  font-size:.88rem;font-weight:300;color:var(--mid);
+  line-height:1.75;margin-bottom:18px;
+}
+.svc-full-detail{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:16px;border-top:1px solid var(--warm);
+}
+.svc-full-price{font-size:.88rem;font-weight:400;color:var(--gold)}
+.svc-full-time{font-size:.78rem;color:var(--soft)}
+
+/* ─── Book Page ──────────────────────────────────────────── */
+.book-page{background:var(--cream);padding:96px 0 80px;min-height:80vh}
+.book-inner{
+  max-width:1100px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+}
+.book-info h2{
+  font-family:var(--serif);font-size:2.4rem;font-weight:300;
+  color:var(--ink);line-height:1.2;margin-bottom:20px;
+}
+.book-info h2 em{font-style:italic;color:var(--gold)}
+.book-info > p{
+  font-size:.95rem;font-weight:300;color:var(--mid);
+  line-height:1.8;margin-bottom:32px;
+}
+.book-detail{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+.book-icon{
+  width:38px;height:38px;background:var(--gold);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:.95rem;color:var(--ink);
+}
+.book-detail-text strong{display:block;font-size:.9rem;color:var(--ink);margin-bottom:2px}
+.book-detail-text span{font-size:.85rem;color:var(--mid);font-weight:300}
+.book-alert{
+  margin-top:32px;padding:20px 24px;
+  background:var(--gold-pale);border-left:2px solid var(--gold);
+}
+.book-alert p{font-size:.84rem;color:var(--mid);line-height:1.65;font-style:italic}
+.book-form{background:var(--white);padding:48px}
+.form-title{
+  font-family:var(--serif);font-size:1.5rem;font-weight:400;
+  color:var(--ink);margin-bottom:32px;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-label{
+  display:block;font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mid);margin-bottom:8px;
+}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:13px 16px;
+  border:1px solid var(--warm);background:var(--cream);
+  font-family:var(--sans);font-size:.9rem;color:var(--ink);
+  outline:none;transition:border-color .2s;
+  appearance:none;resize:vertical;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--gold);background:var(--white);
+}
+.form-textarea{min-height:100px}
+.form-submit{
+  width:100%;padding:15px;margin-top:8px;
+  font-family:var(--sans);font-size:.78rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);background:var(--ink);
+  border:none;cursor:pointer;transition:background .2s;
+}
+.form-submit:hover{background:#333}
+.form-note{
+  font-size:.78rem;color:var(--soft);margin-top:14px;
+  font-style:italic;line-height:1.6;
+}
+
+/* ─── Hours Table ────────────────────────────────────────── */
+.hours-table{margin-top:40px}
+.hours-title{
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+}
+.hours-row{
+  display:flex;justify-content:space-between;
+  padding:8px 0;border-bottom:1px solid var(--warm);
+}
+.hours-day{font-size:.88rem;font-weight:300;color:var(--mid)}
+.hours-time{font-size:.88rem;font-weight:300;color:var(--ink)}
+.hours-closed{color:var(--soft)!important}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── Mobile ─────────────────────────────────────────────── */
+@media(max-width:960px){
+  .nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-mobile-btn{display:flex}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-text{padding:60px 24px}
+  .hero-visual{display:none}
+  .press-quotes{grid-template-columns:1fr}
+  .philosophy-inner,.story-inner,.products-inner{grid-template-columns:1fr;gap:48px}
+  .book-inner{grid-template-columns:1fr;gap:48px}
+  .services-grid,.svc-full-grid,.test-grid,.team-grid{grid-template-columns:1fr 1fr}
+  .services-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .wedding-inner{grid-template-columns:1fr}
+  .wedding-visual{min-height:220px;display:block}
+  .wedding-content{padding:56px 32px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:40px}
+  .page-hero{padding:100px 24px 60px}
+  .svc-page-inner,.test-inner,.team-inner,.story-inner{padding:0 24px}
+  .press-inner{padding:0 24px}
+  .footer-bar{padding:20px 24px;flex-direction:column;gap:16px;text-align:center}
+  .cta-band{padding:60px 24px}
+  .services-inner,.products-inner,.philosophy-inner{padding:0 24px}
+  .book-page .book-inner{padding:0 24px}
+  .philosophy-visual{aspect-ratio:4/3}
+  .story-sticky{position:static}
+}
+@media(max-width:600px){
+  .services-grid,.svc-full-grid,.test-grid,.team-grid,.form-row{grid-template-columns:1fr}
+  .philosophy-stats{grid-template-columns:repeat(3,1fr)}
+  .brands-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .hero-title{font-size:clamp(40px,11vw,92px)}
+  .ticker-item{font-size:.68rem;padding:0 20px}
+  .svc-filters{gap:6px}
+  .svc-filter{font-size:.68rem;padding:7px 14px}
+  .wedding-content{padding:40px 24px}
+  .book-form{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#" onclick="showPage('home');return false"><span>#</span> HAIR</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home');return false">Home</a></li>
+    <li><a href="#" onclick="showPage('about');return false">About</a></li>
+    <li><a href="#" onclick="showPage('services');return false">Services</a></li>
+    <li><a href="#" onclick="showPage('home');setTimeout(()=>scrollTo('wedding-feat'),80);return false">Weddings</a></li>
+    <li><a href="#" onclick="showPage('home');setTimeout(()=>scrollTo('prices'),80);return false">Prices</a></li>
+    <li><a href="#" onclick="showPage('book');return false" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════ HOME PAGE ════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker">
+      <span class="ticker-item">Balayage</span>
+      <span class="ticker-item">Wedding Hair</span>
+      <span class="ticker-item">Cut &amp; Finish</span>
+      <span class="ticker-item">Highlights</span>
+      <span class="ticker-item">Keratin Blowdry</span>
+      <span class="ticker-item">Colour Correction</span>
+      <span class="ticker-item">Hair Up</span>
+      <span class="ticker-item">Olaplex Treatment</span>
+      <span class="ticker-item">Gents Cuts</span>
+      <span class="ticker-item">Foils</span>
+      <span class="ticker-item">Bouncy Blow</span>
+      <span class="ticker-item">Occasion Hair</span>
+      <span class="ticker-item">Balayage</span>
+      <span class="ticker-item">Wedding Hair</span>
+      <span class="ticker-item">Cut &amp; Finish</span>
+      <span class="ticker-item">Highlights</span>
+      <span class="ticker-item">Keratin Blowdry</span>
+      <span class="ticker-item">Colour Correction</span>
+      <span class="ticker-item">Hair Up</span>
+      <span class="ticker-item">Olaplex Treatment</span>
+      <span class="ticker-item">Gents Cuts</span>
+      <span class="ticker-item">Foils</span>
+      <span class="ticker-item">Bouncy Blow</span>
+      <span class="ticker-item">Occasion Hair</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Hairdressers &amp; Stylists — Shelton Lock, Derby</p>
+      <h1 class="hero-title">
+        Exceptional hair,<br>
+        <em>the way you<br>want it.</em>
+      </h1>
+      <p class="hero-desc">
+        A team of experienced stylists offering expert cutting, colouring and occasion hair in a warm, relaxed atmosphere. We believe the consultation is everything — your hair, your way, every time.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-gold" onclick="showPage('book');return false">Book an Appointment</a>
+        <a href="#" class="btn-outline" onclick="showPage('services');return false">View Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-hash">#</div>
+      <div class="hero-badge">
+        <div class="hero-badge-label">Shelton Lock, Derby</div>
+        <div class="hero-badge-text">Free consultations always available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press / Social Proof -->
+  <div class="press-strip">
+    <div class="press-inner">
+      <p class="press-label">What our clients say</p>
+      <div class="press-quotes">
+        <div class="press-quote">
+          <p>"Laura did an amazing job for my wedding. She kept me calm in the morning and my hair was exactly how I'd pictured it. I got so many compliments on the day."</p>
+        </div>
+        <div class="press-quote">
+          <p>"I really appreciate the time taken to understand the colour and style I wanted. I came home relaxed and looking very glam — exactly the shade of blonde I'd asked for."</p>
+        </div>
+        <div class="press-quote">
+          <p>"The best haircut and colour I've had in a long time. Lovely people, brilliant results. 100% going back again."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Philosophy -->
+  <section class="philosophy">
+    <div class="philosophy-inner" style="max-width:1200px;margin:0 auto;padding:0 48px;">
+      <div style="position:relative">
+        <div class="philosophy-visual">
+          <div class="philosophy-visual-hash">#</div>
+          <div class="philosophy-visual-label">Salon Photography</div>
+        </div>
+        <div class="philosophy-frame"></div>
+      </div>
+      <div class="philosophy-text">
+        <span class="sec-label">About # Hair</span>
+        <h2 class="sec-title">Great hair starts with<br><em>a great conversation.</em></h2>
+        <div class="gold-rule"></div>
+        <p>We believe the consultation process is the foundation of everything. Before a single pair of scissors opens, we listen — to your aims for your hair, your lifestyle, your vision. No assumptions. No shortcuts. Just brilliant results.</p>
+        <p>Based on Chellaston Road in Shelton Lock, our newly refurbished salon is a welcoming, relaxed space where regulars and new clients are equally at home. With parking directly outside, we're easy to find.</p>
+        <p>Our team brings years of experience across cutting, creative colour, keratin treatments and specialist wedding and occasion hair. We provide not only current but also classic techniques — always tailored to you.</p>
+        <div class="philosophy-stats">
+          <div><div class="stat-n">10+</div><div class="stat-l">Years' experience</div></div>
+          <div><div class="stat-n">3</div><div class="stat-l">Expert stylists</div></div>
+          <div><div class="stat-n">★★★★★</div><div class="stat-l">Client reviews</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services-sec" id="services-home">
+    <div class="services-inner">
+      <div class="services-head">
+        <div>
+          <span class="sec-label" style="color:rgba(184,147,58,.8)">What we do</span>
+          <h2 class="sec-title sec-title--light">Our <em>services</em></h2>
+        </div>
+        <a href="#" class="btn-outline" onclick="showPage('services');return false">All services &amp; prices</a>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-hash">#</div>
+          <div class="svc-name">Cutting &amp; Styling</div>
+          <div class="svc-desc">From precision re-styles to everyday cut and blowdry — every appointment starts with a thorough consultation to make sure we get it exactly right.</div>
+          <div class="svc-price">From £17</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-hash">#</div>
+          <div class="svc-name">Colour &amp; Highlights</div>
+          <div class="svc-desc">Full colour, T-section, foils, balayage and root touch-ups using Matrix, Fudge and Wella. Rich, beautiful colour with a skin test included as standard.</div>
+          <div class="svc-price">From £30</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-hash">#</div>
+          <div class="svc-name">Balayage</div>
+          <div class="svc-desc">Hand-painted, naturally blended colour that grows out beautifully. One of our most requested techniques — toned with our favourite colour sync range.</div>
+          <div class="svc-price">From £95</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-hash">#</div>
+          <div class="svc-name">Keratin &amp; Treatments</div>
+          <div class="svc-desc">Keratin blowdry, Olaplex repair treatments and bouncy blowdry styling. Healthy, glossy, manageable hair — whatever your starting point.</div>
+          <div class="svc-price">From £25</div>
+        </div>
+        <div class="svc-card" onclick="showPage('book')">
+          <div class="svc-hash">#</div>
+          <div class="svc-name">Wedding &amp; Occasions</div>
+          <div class="svc-desc">Our speciality. From bridal trials to full wedding party packages — hair up styles are what we do best. We'll keep you calm and looking extraordinary on the day.</div>
+          <div class="svc-price">Tailored packages</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-hash">#</div>
+          <div class="svc-name">Gents Cuts</div>
+          <div class="svc-desc">Dry cuts, restyle and finish. Straightforward, well-executed, fairly priced. Our gents clients keep coming back — which says everything.</div>
+          <div class="svc-price">From £17</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedding Feature -->
+  <section class="wedding-feat" id="wedding-feat">
+    <div class="wedding-inner">
+      <div class="wedding-visual">
+        <div class="wedding-visual-text">Bridal &amp; Occasion Hair Specialists</div>
+      </div>
+      <div class="wedding-content">
+        <span class="sec-label">Weddings &amp; Occasions</span>
+        <h2 class="sec-title">Your most<br>important<br><em>hair day.</em></h2>
+        <p class="sec-intro">We've helped brides, bridesmaids and the whole wedding party look extraordinary on their big day. Early booking, a free consultation, and a tailor-made package — so on the morning, you simply relax.</p>
+        <ul class="wedding-list">
+          <li>Free bridal consultation — no obligation</li>
+          <li>Tailored packages for bride and bridal party</li>
+          <li>Trial appointments available</li>
+          <li>Specialists in hair-up and occasion styling</li>
+          <li>Early morning availability on the wedding day</li>
+        </ul>
+        <a href="#" class="btn-gold" onclick="showPage('book');return false">Enquire About Weddings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="test-inner">
+      <div class="test-head">
+        <span class="sec-label">Client Reviews</span>
+        <h2 class="sec-title">What our clients <em>say</em></h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <div class="test-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">Laura did an amazing job for my wedding — she did a lovely updo for my bridesmaids and my hair was exactly how I pictured it. She kept me calm in the morning and I got so many compliments on the day.</p>
+          <div class="test-author">Wedding Client</div>
+        </div>
+        <div class="test-card">
+          <div class="test-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">I really appreciate the time taken to understand the colour and style I wanted. I came home relaxed and looking very glam — with exactly the shade of blonde I'd asked for.</p>
+          <div class="test-author">Colour Client</div>
+        </div>
+        <div class="test-card">
+          <div class="test-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">The best haircut and colour I've had in a long time. Highly recommend — lovely people too. 100% going back again.</p>
+          <div class="test-author">Regular Client</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products" id="prices">
+    <div class="products-inner" style="max-width:1200px;margin:0 auto;padding:0 48px">
+      <div class="products-text">
+        <span class="sec-label">Professional Products</span>
+        <h2 class="sec-title">Only the <em>best</em><br>for your hair</h2>
+        <div class="gold-rule"></div>
+        <p>Every service at # HAIR uses professional-grade products — the same brands trusted by salons across the country. Your results should look as good at home as they do when you leave the chair.</p>
+      </div>
+      <div class="brands-grid">
+        <div class="brand-card"><div class="brand-n">Fudge</div><div class="brand-t">Styling &amp; Colour</div></div>
+        <div class="brand-card"><div class="brand-n">Moroccan Oil</div><div class="brand-t">Styling</div></div>
+        <div class="brand-card"><div class="brand-n">Matrix</div><div class="brand-t">Colour</div></div>
+        <div class="brand-card"><div class="brand-n">Wella</div><div class="brand-t">Colour</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section class="cta-band">
+    <span class="sec-label" style="color:rgba(26,26,24,.45);display:block;text-align:center;margin-bottom:8px">Ready when you are</span>
+    <h2 class="sec-title">Book your appointment <em>today</em></h2>
+    <p>Call us, drop in for a free consultation, or book online in seconds.</p>
+    <a href="#" class="btn-dark" onclick="showPage('book');return false">Book Now</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo"><span style="color:var(--gold)">#</span> HAIR</span>
+          <p class="footer-desc">Expert cutting, colouring and occasion hair in Shelton Lock, Derby. Specialists in wedding and bridal hair. Free consultations always available.</p>
+        </div>
+        <div>
+          <span class="footer-col-title">Explore</span>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showPage('home');return false">Home</a></li>
+            <li><a href="#" onclick="showPage('about');return false">Our Story</a></li>
+            <li><a href="#" onclick="showPage('about');return false">The Team</a></li>
+            <li><a href="#" onclick="showPage('services');return false">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">Services</span>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showPage('services');return false">All Services</a></li>
+            <li><a href="#" onclick="showPage('services');return false">Colour</a></li>
+            <li><a href="#" onclick="showPage('services');return false">Cutting</a></li>
+            <li><a href="#" onclick="showPage('services');return false">Weddings</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <span class="footer-col-title">Get in Touch</span>
+          <p>
+            <a href="tel:01332704772">01332 704772</a><br>
+            <a href="mailto:enquiries@hashtag-hair.co.uk">enquiries@hashtag-hair.co.uk</a><br><br>
+            Chellaston Road<br>
+            Shelton Lock<br>
+            Derby DE24 9EF<br><br>
+            Parking directly outside
+          </p>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <p class="footer-copy">© # HAIR, Derby. All rights reserved.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/Hashtag-HAIR-2266789050245944/" target="_blank" class="social-btn">Facebook</a>
+          <a href="https://www.instagram.com/hashtag__hair/" target="_blank" class="social-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ ABOUT PAGE ════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="sec-label">Our Story</span>
+      <h1 class="hero-title" style="opacity:1;animation:none;font-size:clamp(44px,6vw,80px)">
+        Built on craft,<br><em>community,<br>and great hair.</em>
+      </h1>
+      <div class="gold-rule"></div>
+      <p class="hero-desc" style="opacity:1;animation:none">
+        # HAIR has been part of the Shelton Lock community for years — a salon built by a stylist who genuinely cares about the work, the clients, and the consultation that makes everything possible.
+      </p>
+    </div>
+  </div>
+
+  <section class="story">
+    <div class="story-inner" style="max-width:1200px;margin:0 auto;padding:0 48px">
+      <div class="story-sticky">
+        <span class="sec-label">The Story</span>
+        <h2 class="sec-title">How <em># HAIR</em><br>came to be</h2>
+        <div class="gold-rule"></div>
+        <div style="background:var(--ink);padding:36px;margin-top:32px">
+          <span class="sec-label" style="margin-bottom:12px">Our belief</span>
+          <p style="font-family:var(--serif);font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.7);line-height:1.75">"The consultation process is key to getting a great hair cut, colour and style. We are always ready to discuss your aims for your hair."</p>
+        </div>
+      </div>
+      <div class="story-body">
+        <p># HAIR was founded with a clear vision: a welcoming space — open to everyone — where exceptional hairstyling and genuine personal connection go hand in hand. Based on Chellaston Road in Shelton Lock on the outskirts of Derby, the salon has grown from a single stylist's chair into a team of experienced professionals who have worked together for years.</p>
+        <p>The name was chosen deliberately. The # symbol is instantly recognisable in the digital age, but it has always carried a deeper meaning here — a mark that says something is worth paying attention to. At # HAIR, that something is the work, the clients, and the relationships built over years of appointments.</p>
+        <blockquote>
+          <p>"Our aim is to give you great hair, the way you want it. We believe in offering a professional service, providing not only current, but also classic hairstyling techniques."</p>
+        </blockquote>
+        <p>The salon is particularly well known for its specialist wedding and occasion hair — a speciality that has been built over years of bridal appointments, trial sessions, and early-morning wedding days. The team's ability to keep a bride calm and produce extraordinary results under time pressure is something clients mention again and again.</p>
+        <p>Situated with parking directly outside, the salon is easy to reach and deliberately easy to be in. Walk in, sit down, and feel looked after. That is the experience # HAIR has been delivering for years — and the standard every client can expect.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-sec">
+    <div class="team-inner">
+      <div class="team-head">
+        <span class="sec-label">The Team</span>
+        <h2 class="sec-title">The people behind<br><em>the work</em></h2>
+        <p class="sec-intro" style="margin:0 auto;text-align:center">A small, close-knit team with years of shared experience — and a shared belief that great hair starts with a great consultation.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-photo"><div class="team-photo-inner"><div class="team-photo-hash">#</div></div></div>
+          <div class="team-name">Laura</div>
+          <div class="team-role">Founder &amp; Lead Stylist</div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo"><div class="team-photo-inner"><div class="team-photo-hash">#</div></div></div>
+          <div class="team-name">Jackie</div>
+          <div class="team-role">Senior Stylist &amp; Barber</div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo"><div class="team-photo-inner"><div class="team-photo-hash">#</div></div></div>
+          <div class="team-name">The Team</div>
+          <div class="team-role">Experienced Stylists</div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo"><div class="team-photo-inner"><div class="team-photo-hash">#</div></div></div>
+          <div class="team-name">Apprentice</div>
+          <div class="team-role">Trainee Stylist</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2 class="sec-title">Come and meet <em>the team</em></h2>
+    <p>Drop in for a free consultation — we'd love to talk about your hair.</p>
+    <a href="#" class="btn-dark" onclick="showPage('book');return false">Book Now</a>
+  </section>
+
+  <footer class="footer">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="footer-bar" style="padding:24px clamp(16px,4vw,48px)">
+        <span class="nav-logo"><span style="color:var(--gold)">#</span> HAIR</span>
+        <a href="#" onclick="showPage('home');return false" style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25)">← Back to Home</a>
+        <div class="social-row">
+          <a href="https://www.facebook.com/Hashtag-HAIR-2266789050245944/" target="_blank" class="social-btn">Facebook</a>
+          <a href="https://www.instagram.com/hashtag__hair/" target="_blank" class="social-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ SERVICES PAGE ═════════════════════════════════ -->
+<div id="page-services" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="sec-label">Services &amp; Pricing</span>
+      <h1 class="hero-title" style="opacity:1;animation:none;font-size:clamp(44px,6vw,80px)">
+        Everything we <em>do</em>
+      </h1>
+      <div class="gold-rule"></div>
+      <p class="hero-desc" style="opacity:1;animation:none">All prices are 'from' — final price confirmed at consultation depending on hair length and complexity. A skin test is required at least 48 hours before all colour services.</p>
+    </div>
+  </div>
+
+  <section class="svc-page">
+    <div class="svc-page-inner">
+      <div class="svc-filters">
+        <button class="svc-filter active" onclick="filterSvc('all',this)">All</button>
+        <button class="svc-filter" onclick="filterSvc('cutting',this)">Cutting</button>
+        <button class="svc-filter" onclick="filterSvc('colour',this)">Colour</button>
+        <button class="svc-filter" onclick="filterSvc('treatment',this)">Treatments</button>
+        <button class="svc-filter" onclick="filterSvc('gents',this)">Gents</button>
+        <button class="svc-filter" onclick="filterSvc('occasions',this)">Occasions</button>
+      </div>
+
+      <div class="svc-full-grid" id="svc-grid">
+
+        <div class="svc-full-card" data-cat="cutting">
+          <div class="svc-full-cat">Cutting</div>
+          <div class="svc-full-name">Cut &amp; Finish</div>
+          <div class="svc-full-desc">A precision cut shaped to your hair type, growth patterns and lifestyle — followed by a personalised blowdry and styling guidance so you can maintain the look with confidence.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £30</span><span class="svc-full-time">45 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="cutting">
+          <div class="svc-full-cat">Cutting</div>
+          <div class="svc-full-name">Re-style</div>
+          <div class="svc-full-desc">A significant change in shape or length. Starts with an in-depth consultation to understand exactly the look you want — and how to make it work for your hair.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £38</span><span class="svc-full-time">45 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="cutting">
+          <div class="svc-full-cat">Cutting</div>
+          <div class="svc-full-name">Dry Cut</div>
+          <div class="svc-full-desc">A precise cut on dry hair — ideal for a trim, a shape-up between appointments, or clients who prefer to arrive and leave quickly without a wash.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £18</span><span class="svc-full-time">30 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="cutting">
+          <div class="svc-full-cat">Cutting</div>
+          <div class="svc-full-name">Hair Up</div>
+          <div class="svc-full-desc">Our speciality. From classic chignons to romantic braids and sculpted updos — hair-up styles are where # HAIR truly excels. Popular for weddings, proms and special occasions.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £25</span><span class="svc-full-time">45 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="colour">
+          <div class="svc-full-cat">Colour</div>
+          <div class="svc-full-name">Balayage</div>
+          <div class="svc-full-desc">Hand-painted colour through the mid-lengths and ends, working with your hair's natural fall to create a soft, sun-kissed glow that grows out beautifully with no harsh lines.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £95</span><span class="svc-full-time">3h 30m</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="colour">
+          <div class="svc-full-cat">Colour</div>
+          <div class="svc-full-name">Highlights</div>
+          <div class="svc-full-desc">Soft luminosity and seamless dimension — adding depth, movement and brightness without colouring the entire head. T-section or full head, tailored to your complexion and cut.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £45</span><span class="svc-full-time">2h</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="colour">
+          <div class="svc-full-cat">Colour</div>
+          <div class="svc-full-name">Full Head Colour</div>
+          <div class="svc-full-desc">Rich, even all-over colour using Matrix, Fudge and Wella professional colour ranges. Every colour service includes a complimentary skin test at least 48 hours beforehand.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £55</span><span class="svc-full-time">1h 30m</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="colour">
+          <div class="svc-full-cat">Colour</div>
+          <div class="svc-full-name">Retouch</div>
+          <div class="svc-full-desc">Root refresh for existing colour — keeping your tone fresh and consistent between full appointments. Paired with a toner where needed for perfect results.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £30</span><span class="svc-full-time">45 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="colour">
+          <div class="svc-full-cat">Colour</div>
+          <div class="svc-full-name">Colour Correction</div>
+          <div class="svc-full-desc">Complex colour work that reverses unwanted results, lifts box dye, corrects tones or rescues damaged colour. Every correction begins with a thorough consultation and assessment.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">P.O.A</span><span class="svc-full-time">Consultation</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="treatment">
+          <div class="svc-full-cat">Treatment</div>
+          <div class="svc-full-name">Keratin Blowdry</div>
+          <div class="svc-full-desc">A professional smoothing treatment that eliminates frizz, reduces drying time and leaves hair glossy and manageable for weeks. One of our most transformative services.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £100</span><span class="svc-full-time">3h 30m</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="treatment">
+          <div class="svc-full-cat">Treatment</div>
+          <div class="svc-full-name">Olaplex Treatment</div>
+          <div class="svc-full-desc">Bond-rebuilding treatment that repairs damaged, colour-treated or over-processed hair from the inside out. Can be added to any colour or cutting service.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £15</span><span class="svc-full-time">Add-on</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="treatment">
+          <div class="svc-full-cat">Treatment</div>
+          <div class="svc-full-name">Bouncy Blow</div>
+          <div class="svc-full-desc">A full cleanse, condition and blowdry service — adding volume, shine and bounce. Perfect before a special occasion or simply when you want to feel your best.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £25</span><span class="svc-full-time">30 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="gents">
+          <div class="svc-full-cat">Gents</div>
+          <div class="svc-full-name">Gents Cut &amp; Finish</div>
+          <div class="svc-full-desc">A proper haircut — not a rushed clip. Scissor work, shaping and a clean finish, done properly by our experienced team including our specialist barber Jackie.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £20</span><span class="svc-full-time">30 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="gents">
+          <div class="svc-full-cat">Gents</div>
+          <div class="svc-full-name">Gents Dry Cut</div>
+          <div class="svc-full-desc">A precise cut on dry hair for gents who want a quick, clean result. No wash, no fuss — just a well-executed cut by an experienced stylist.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £17</span><span class="svc-full-time">30 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="gents">
+          <div class="svc-full-cat">Gents &amp; Children</div>
+          <div class="svc-full-name">Children's Cuts</div>
+          <div class="svc-full-desc">Relaxed, friendly cuts for younger clients. Cut &amp; Finish from £18, Dry Cut from £15, Infants from £10.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">From £10</span><span class="svc-full-time">30 mins</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="occasions">
+          <div class="svc-full-cat">Occasions</div>
+          <div class="svc-full-name">Wedding Packages</div>
+          <div class="svc-full-desc">Fully tailored bridal packages for bride, bridesmaids and the wider party. Free consultation, trial appointment, and expert hair-up styling on the morning. We'll keep you calm and make you extraordinary.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">P.O.A</span><span class="svc-full-time">Tailored</span></div>
+        </div>
+
+        <div class="svc-full-card" data-cat="occasions">
+          <div class="svc-full-cat">Occasions</div>
+          <div class="svc-full-name">Prom &amp; Special Occasions</div>
+          <div class="svc-full-desc">Hair-up styles, blow-drys and finishing for proms, parties, christenings and any occasion where your hair needs to be extraordinary. Always begins with a consultation.</div>
+          <div class="svc-full-detail"><span class="svc-full-price">P.O.A</span><span class="svc-full-time">Tailored</span></div>
+        </div>
+
+      </div>
+
+      <!-- Skin test note -->
+      <div style="margin-top:40px;padding:24px;background:var(--white);border-left:2px solid var(--gold)">
+        <p style="font-size:.88rem;color:var(--mid);font-style:italic;line-height:1.7">
+          ⚠ All colour services require a skin test at least 48 hours before your appointment. Please mention this when booking so we can arrange it in advance. P.O.A = Price on Application — contact us for a consultation and tailored quote.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2 class="sec-title">Ready to <em>book?</em></h2>
+    <p>Choose your service and we'll find you the perfect appointment.</p>
+    <a href="#" class="btn-dark" onclick="showPage('book');return false">Book Now</a>
+  </section>
+
+  <footer class="footer">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="footer-bar" style="padding:24px clamp(16px,4vw,48px)">
+        <span class="nav-logo"><span style="color:var(--gold)">#</span> HAIR</span>
+        <a href="#" onclick="showPage('home');return false" style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25)">← Back to Home</a>
+        <div class="social-row">
+          <a href="https://www.facebook.com/Hashtag-HAIR-2266789050245944/" target="_blank" class="social-btn">Facebook</a>
+          <a href="https://www.instagram.com/hashtag__hair/" target="_blank" class="social-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ BOOK PAGE ══════════════════════════════════════ -->
+<div id="page-book" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="sec-label">Appointments</span>
+      <h1 class="hero-title" style="opacity:1;animation:none;font-size:clamp(44px,6vw,80px)">
+        Book your<br><em>appointment</em>
+      </h1>
+    </div>
+  </div>
+
+  <section class="book-page">
+    <div class="book-inner" style="max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px)">
+
+      <div class="book-info">
+        <h2>Let's talk about<br><em>your hair</em></h2>
+        <div class="gold-rule"></div>
+        <p>Whether it's your regular cut, a colour appointment or something special — we'd love to see you. Fill in the form and we'll be in touch to confirm. Prefer to call? We're always happy to hear from you.</p>
+
+        <div class="book-detail">
+          <div class="book-icon">✆</div>
+          <div class="book-detail-text">
+            <strong>01332 704772</strong>
+            <span>Call or pop in during opening hours</span>
+          </div>
+        </div>
+        <div class="book-detail">
+          <div class="book-icon">@</div>
+          <div class="book-detail-text">
+            <strong>enquiries@hashtag-hair.co.uk</strong>
+            <span>We'll reply as soon as we can</span>
+          </div>
+        </div>
+        <div class="book-detail">
+          <div class="book-icon">↓</div>
+          <div class="book-detail-text">
+            <strong>Free consultations</strong>
+            <span>Drop in any time — no appointment needed</span>
+          </div>
+        </div>
+
+        <div class="hours-table">
+          <div class="hours-title">Opening Hours</div>
+          <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time hours-closed">Closed</span></div>
+          <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">9:00am – 6:00pm</span></div>
+          <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">9:00am – 5:30pm</span></div>
+          <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">9:00am – 7:00pm</span></div>
+          <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">9:00am – 5:30pm</span></div>
+          <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:00am – 4:00pm</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time hours-closed">Closed</span></div>
+        </div>
+
+        <div class="book-alert">
+          <p>⚠ All colour services require a skin test at least 48 hours before your appointment. Please mention this when booking and we'll arrange it for you.</p>
+        </div>
+      </div>
+
+      <div class="book-form">
+        <div class="form-title">Request an Appointment</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="Best number to reach you">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Required</label>
+          <select class="form-select">
+            <option value="">Select a service...</option>
+            <option>Cut &amp; Finish</option>
+            <option>Re-style</option>
+            <option>Colour / Highlights</option>
+            <option>Balayage</option>
+            <option>Colour Correction</option>
+            <option>Keratin Blowdry</option>
+            <option>Hair Up / Occasion Styling</option>
+            <option>Wedding Package</option>
+            <option>Gents Cut</option>
+            <option>Children's Cut</option>
+            <option>Olaplex Treatment</option>
+            <option>Not sure — I'd like a consultation</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Preferred Day</label>
+            <select class="form-select">
+              <option value="">Any day</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Time</label>
+            <select class="form-select">
+              <option value="">Any time</option>
+              <option>Morning (before 12pm)</option>
+              <option>Afternoon (12pm – 3pm)</option>
+              <option>Late afternoon (3pm+)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Anything Else We Should Know?</label>
+          <textarea class="form-textarea" placeholder="e.g. first visit, sensitive scalp, long or thick hair, wedding date..."></textarea>
+        </div>
+        <button class="form-submit">Send Booking Request</button>
+        <p class="form-note">This form sends an enquiry to the team. We'll confirm your appointment by phone or email within 24 hours. For same-day appointments please call us directly on 01332 704772.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="footer-bar" style="padding:24px clamp(16px,4vw,48px)">
+        <span class="nav-logo"><span style="color:var(--gold)">#</span> HAIR</span>
+        <a href="#" onclick="showPage('home');return false" style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25)">← Back to Home</a>
+        <div class="social-row">
+          <a href="https://www.facebook.com/Hashtag-HAIR-2266789050245944/" target="_blank" class="social-btn">Facebook</a>
+          <a href="https://www.instagram.com/hashtag__hair/" target="_blank" class="social-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ JS ═════════════════════════════════════════════ -->
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active')}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function filterSvc(cat,btn){
+  document.querySelectorAll('.svc-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.svc-full-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){
+      card.style.display='';
+    }else{
+      card.style.display='none';
+    }
+  });
+}
+
+function toggleMobileNav(){
+  const links=document.querySelector('.nav-links');
+  if(links.style.display==='flex'){
+    links.style.display='none';
+  }else{
+    links.style.cssText='display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(13,13,12,.98);padding:20px 24px;gap:16px;border-bottom:1px solid rgba(184,147,58,.15)';
+  }
+}
+
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('nav');
+  nav.style.background=window.scrollY>40?'rgba(13,13,12,.99)':'rgba(13,13,12,.97)';
+});
+</script>
+
+</body>
+</html>
